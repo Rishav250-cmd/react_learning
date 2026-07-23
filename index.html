@@ -1,0 +1,79 @@
+<button id="openBtn">☰</button>
+
+<div id="backdrop" class="backdrop"></div>
+
+<div id="sidebar" class="sidebar">
+  <button id="closeBtn">✕</button>
+  <a href="#">Home</a>
+  <a href="#">About</a>
+  <a href="#">Contact</a>
+</div>
+
+<style>
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px;
+  width: 250px;
+  height: 100%;
+  background: #1e1e1e;
+  transition: left 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  z-index: 40;
+}
+.sidebar.open {
+  left: 0;
+}
+.sidebar a {
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+}
+#closeBtn {
+  align-self: flex-end;
+  margin-right: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 30;
+}
+.backdrop.show {
+  display: block;
+}
+</style>
+
+<script>
+const sidebar = document.getElementById('sidebar');
+const backdrop = document.getElementById('backdrop');
+const openBtn = document.getElementById('openBtn');
+const closeBtn = document.getElementById('closeBtn');
+
+function openSidebar() {
+  sidebar.classList.add('open');
+  backdrop.classList.add('show');
+}
+
+function closeSidebar() {
+  sidebar.classList.remove('open');
+  backdrop.classList.remove('show');
+}
+
+openBtn.addEventListener('click', openSidebar);
+closeBtn.addEventListener('click', closeSidebar);
+backdrop.addEventListener('click', closeSidebar);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeSidebar();
+});
+</script>
